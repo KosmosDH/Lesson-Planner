@@ -1,5 +1,7 @@
 # Lesson Planner
 
+[Русская версия ↓](#на-русском)
+
 A Windows desktop application for scheduling tutoring sessions and tracking whether lessons have been paid. It uses C#, WPF, and PostgreSQL via Npgsql.
 
 ## What it demonstrates
@@ -29,3 +31,18 @@ Build and launch the WPF project. For a manual smoke test, add a lesson with fic
 ## Scope
 
 This is a local desktop app. Payment tracking records status only; it does not process payments.
+
+---
+
+## На русском
+
+Настольное приложение для Windows: недельное расписание занятий, отметки об оплате, подсчёт дохода и напоминания, пока приложение открыто. Использует C#, WPF и PostgreSQL через Npgsql.
+
+### Локальный запуск
+
+1. Открой `Lesson Planner.sln` в Visual Studio на Windows. Нужны компоненты разработки настольных приложений .NET и пакет для сборки под .NET Framework 4.8. Восстанови зависимости NuGet.
+2. В локальной копии настрой подключение в `DatabaseService.cs` под отдельной учётной записью PostgreSQL для разработки. Не коммить пароль.
+3. В новой локальной базе создай таблицу по SQL-примеру выше. Порядок столбцов важен: приложение читает их по позиции.
+4. Запусти WPF-проект. Для ручной проверки добавь занятие с вымышленными данными, перейди на другую неделю и обратно, а после перезапуска проверь, сохранилась ли отметка об оплате.
+
+Приложение только сохраняет статус оплаты. Оно не принимает и не проводит платежи.
